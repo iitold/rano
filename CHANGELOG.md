@@ -1,4 +1,10 @@
 # RANO Changelog
+## v1.4.3 (29/11/2026)
+- **Centralized 1-Click Cloud Sync GUI** (Module A1 toolbar → **Cloud Sync**): combines 0-byte CSV folder preview, local `coverage_a1.db` streaming update, and automatic **Turso Cloud Delta Sync** (`HCM` / `DNI` / `TNI`) into a single window — 100% native Rust (zero CLI, zero Python, zero daily settings).
+- **Auto-Detection**: automatically locates `coverage_a1.db` next to `swaptool.db`, decrypts the Windows DPAPI vault (`turso\turso_accounts.dpapi`) in RAM, remembers your 4G CSV root folder, and provides 1-click **Check Live** remote Turso status (cells/tiles/bins).
+- **0-Byte Metadata Preview**: scans your entire OneDrive 4G tree in ~1 second without downloading cloud-only files, skips already-ingested CSVs automatically, lists ONLY subfolders with new CSVs + checkboxes, and auto-unchecks nested duplicate-size folders.
+- **Built-in Force Replace Drawer & Retry Guard**: wipe & force-overwrite specific sites (e.g. fixed CNS coordinates) to both local DB and Turso in 1 click, plus 1-click **Retry Turso Push** if a network error occurs after local DB commit.
+
 ## v1.4.2 (29/11/2026)
 - Lossless Coverage DB (`coverage_a1.db` v2, ~27x smaller than CSV, 4KB pages Turso-ready): streaming 1-file-at-a-time CSV ingestion with OneDrive Free up space, Smart Combine (prefer new + fill clipped corners), Coverage Health Audit (.xlsx), and Turso Cloud sync scripts (`turso_sync.py`, `daily_covdb_sync.ps1`).
 - Added **Force Update (wipe all old)** mode (`CovDbMode::ForceReplace`, CLI `--force-update` / `--mode force`, and Turso `delta --force-latest`) to cleanly replace corrupted CNS site/cell exports across all periods while keeping split CSVs in the same batch intact.

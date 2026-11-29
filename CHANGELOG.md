@@ -1,4 +1,8 @@
 # RANO Changelog
+## v1.4.4 (29/11/2026)
+- **Fix Turso Cloud `Check Live` / Delta Sync when ENM SOCKS5 proxy is active**: Turso Cloud HTTPS (`api.turso.tech` / `*.turso.io`) now connects directly (matching `update.rs` & `license.rs`) instead of routing through the internal ENM jump-host SOCKS5 proxy.
+- **Cloud Sync Advanced Settings polish**: `Local DB` browse now uses a standard Open File picker (no Windows overwrite prompt), Enter in DB/Vault inputs immediately re-scans, and any Turso connection error is displayed inline.
+
 ## v1.4.3 (29/11/2026)
 - **Centralized 1-Click Cloud Sync GUI** (Module A1 toolbar → **Cloud Sync**): combines 0-byte CSV folder preview, local `coverage_a1.db` streaming update, and automatic **Turso Cloud Delta Sync** (`HCM` / `DNI` / `TNI`) into a single window — 100% native Rust (zero CLI, zero Python, zero daily settings).
 - **Auto-Detection**: automatically locates `coverage_a1.db` next to `swaptool.db`, decrypts the Windows DPAPI vault (`turso\turso_accounts.dpapi`) in RAM, remembers your 4G CSV root folder, and provides 1-click **Check Live** remote Turso status (cells/tiles/bins).

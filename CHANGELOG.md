@@ -1,4 +1,8 @@
 # RANO Changelog
+## v1.4.2 (29/11/2026)
+- Lossless Coverage DB (`coverage_a1.db` v2, ~27x smaller than CSV, 4KB pages Turso-ready): streaming 1-file-at-a-time CSV ingestion with OneDrive Free up space, Smart Combine (prefer new + fill clipped corners), Coverage Health Audit (.xlsx), and Turso Cloud sync scripts (`turso_sync.py`, `daily_covdb_sync.ps1`).
+- Added **Force Update (wipe all old)** mode (`CovDbMode::ForceReplace`, CLI `--force-update` / `--mode force`, and Turso `delta --force-latest`) to cleanly replace corrupted CNS site/cell exports across all periods while keeping split CSVs in the same batch intact.
+
 ## v1.4.1 (23/11/2026)
 - General update.
 

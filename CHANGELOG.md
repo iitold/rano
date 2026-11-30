@@ -1,4 +1,9 @@
 # RANO Changelog
+## v1.4.5 (30/11/2026)
+- **Unified 4G + 5G RSRP 10m Outdoor Cloud Sync**: upgraded Cloud Sync GUI, 0-byte metadata scanner, and CLI (`--tech 4g|5g|both`, `--4g-only`, `--5g-only`) to ingest both 4G and 5G (SS-RSRP / `5G_RSRP` / `4GAPI_NR_*`) 10m outdoor sector CSVs into `coverage_a1.db` and push delta tiles to Turso Cloud.
+- **Smart Noise & Duplicate Filtering**: automatically skips non-RSRP metrics (RSRQ, SINR, Throughput, Serving PCI), 20m/indoor/cluster aggregates lacking a sector column, and auto-unchecks Central-region or backup/duplicate folders in the 0-byte preview list with `[4G]`, `[5G]`, `[4G+5G]` badges.
+- **Strict South-Province Turso Routing & 4G/5G Live Stats**: `turso_province_of()` routes only South-region cells (`HCM`, `DNI`, `TNI`) into Turso Cloud (reporting skipped non-South cells cleanly), and **Check Live** now displays per-province 4G vs 5G cell counts.
+
 ## v1.4.4 (29/11/2026)
 - **Fix Turso Cloud `Check Live` / Delta Sync when ENM SOCKS5 proxy is active**: Turso Cloud HTTPS (`api.turso.tech` / `*.turso.io`) now connects directly (matching `update.rs` & `license.rs`) instead of routing through the internal ENM jump-host SOCKS5 proxy.
 - **Cloud Sync Advanced Settings polish**: `Local DB` browse now uses a standard Open File picker (no Windows overwrite prompt), Enter in DB/Vault inputs immediately re-scans, and any Turso connection error is displayed inline.
